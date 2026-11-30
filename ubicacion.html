@@ -1,0 +1,161 @@
+
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Catálogo de Ubicaciones</title>
+
+    <link rel="stylesheet" href="style.css">
+    <script src="ubicacion.js" defer></script>
+
+    <style>
+        #mensaje {
+            margin: 15px 0;
+            padding: 10px;
+            border-radius: 5px;
+            font-weight: bold;
+        }
+
+        #mensaje:empty {
+            display: none;
+        }
+
+        .mensaje-error {
+            color: #842029;
+            background-color: #f8d7da;
+            border: 1px solid #f5c2c7;
+        }
+
+        .mensaje-exito {
+            color: #0f5132;
+            background-color: #d1e7dd;
+            border: 1px solid #badbcc;
+        }
+
+        .mensaje-info {
+            color: #084298;
+            background-color: #cfe2ff;
+            border: 1px solid #b6d4fe;
+        }
+    </style>
+</head>
+
+<body>
+    <div class="container">
+
+        <h1>Catálogo de Ubicaciones</h1>
+
+        <!-- CONSULTAR -->
+        <section>
+            <h2>Consultar ubicaciones</h2>
+
+            <form id="form-consulta">
+
+                <label for="id-consulta">ID de la ubicación:</label>
+
+                <input
+                    type="number"
+                    id="id-consulta"
+                    min="1"
+                    step="1"
+                    placeholder="Todas las ubicaciones"
+                >
+
+                <label>
+                    <input type="checkbox" id="solo-activas" checked>
+                    Mostrar solamente ubicaciones activas.
+                </label>
+
+                <button type="submit" id="btn-consultar">
+                    Consultar catálogo
+                </button>
+
+                <button type="button" id="btn-limpiar-consulta">
+                    Limpiar búsqueda
+                </button>
+
+            </form>
+        </section>
+
+        <p id="mensaje" aria-live="polite"></p>
+
+        <hr>
+
+        <!-- RESULTADOS -->
+        <section>
+            <h2>Ubicaciones existentes</h2>
+
+            <div class="tabla-container">
+
+                <table>
+                    <thead>
+                        <tr>
+                            <th>ID</th>
+                            <th>Clave</th>
+                            <th>Nombre</th>
+                            <th>Descripción</th>
+                            <th>Activo</th>
+                            <th>Acciones</th>
+                        </tr>
+                    </thead>
+
+                    <tbody id="tabla-ubicaciones"></tbody>
+                </table>
+
+            </div>
+        </section>
+
+        <hr>
+
+        <!-- REGISTRAR O MODIFICAR -->
+        <section>
+            <h2 id="titulo-formulario">Registrar ubicación</h2>
+
+            <form id="form-ubicacion">
+
+                <input type="hidden" id="idubicacion">
+
+                <label for="clave">Clave:</label>
+
+                <input
+                    type="text"
+                    id="clave"
+                    placeholder="Ej. LAB01"
+                >
+
+                <label for="nombre">Nombre de la ubicación *</label>
+
+                <input
+                    type="text"
+                    id="nombre"
+                    required
+                    placeholder="Ej. Laboratorio"
+                >
+
+                <label for="descripcion">Descripción:</label>
+
+                <textarea
+                    id="descripcion"
+                    placeholder="Descripción de la ubicación"
+                ></textarea>
+
+                <br><br>
+
+                <button type="submit" id="btn-guardar">
+                    Guardar ubicación
+                </button>
+
+                <button type="button" id="btn-cancelar">
+                    Limpiar formulario
+                </button>
+
+            </form>
+        </section>
+
+    </div>
+</body>
+
+</html>

@@ -1,0 +1,97 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Catálogo de Motivos de Movimiento</title>
+    <link rel="stylesheet" href="style.css">
+    <script src="inventarioMovimientoMotivo.js" defer></script>
+</head>
+<body>
+    <div class="container">
+
+        <h1>Catálogo de Motivos de Movimiento</h1>
+
+        <!-- Mensajes del sistema -->
+        <div id="mensaje"></div>
+
+        <!-- Consulta -->
+        <section>
+            <h2>Consultar motivos</h2>
+
+            <form id="form-consulta">
+                <label for="buscar-id">ID del motivo:</label>
+                <input
+                    type="number"
+                    id="buscar-id"
+                    min="1"
+                    placeholder="Dejar vacío para consultar todos"
+                >
+
+                <label>
+                    <input type="checkbox" id="solo-activos">
+                    Mostrar solamente motivos activos
+                </label>
+
+                <button type="submit">Consultar</button>
+
+                <button type="button" id="btn-limpiar-consulta">
+                    Limpiar búsqueda
+                </button>
+            </form>
+        </section>
+
+        <!-- Resultados -->
+        <section>
+            <h2>Motivos registrados</h2>
+
+            <table>
+                <thead>
+                    <tr>
+                        <th>ID</th>
+                        <th>Motivo de movimiento</th>
+                        <th>Activo</th>
+                        <th>Acciones</th>
+                    </tr>
+                </thead>
+
+                <tbody id="tabla-motivos">
+                    <tr>
+                        <td colspan="4">Cargando registros...</td>
+                    </tr>
+                </tbody>
+            </table>
+        </section>
+
+        <!-- Registro y modificación -->
+        <section>
+            <h2 id="titulo-formulario">Registrar motivo</h2>
+
+            <form id="form-motivo">
+                <input type="hidden" id="idInventarioMovimientoMotivo">
+
+                <label for="motivoMovimiento">
+                    Nombre del motivo:
+                </label>
+
+                <input
+                    type="text"
+                    id="motivoMovimiento"
+                    maxlength="150"
+                    placeholder="Ej. Compra"
+                    required
+                >
+
+                <button type="submit" id="btn-guardar">
+                    Guardar motivo
+                </button>
+
+                <button type="button" id="btn-cancelar">
+                    Limpiar formulario
+                </button>
+            </form>
+        </section>
+
+    </div>
+</body>
+</html>
