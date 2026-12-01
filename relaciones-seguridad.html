@@ -1,0 +1,108 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Relaciones de Seguridad</title>
+    <link rel="stylesheet" href="style.css">
+    <script src="relaciones-seguridad.js" defer></script>
+</head>
+<body>
+<div class="container">
+
+    <h1>Relaciones de Seguridad de la Sustancia</h1>
+
+    <div id="mensaje"></div>
+
+    <section>
+        <h2>Consultar relaciones</h2>
+
+        <label for="buscar-sustancia">ID de sustancia:</label>
+        <input type="number" id="buscar-sustancia" min="1">
+
+        <button type="button" id="consultar-todo">Consultar relaciones</button>
+
+        <p class="mensaje-info">
+            Puedes dejar el ID vacío para consultar todas las relaciones.
+        </p>
+    </section>
+
+    <hr>
+
+    <section>
+        <h2>Frases H asociadas</h2>
+
+        <table>
+            <thead>
+                <tr>
+                    <th>ID Sustancia</th>
+                    <th>ID Frase H</th>
+                    <th>Código</th>
+                    <th>Descripción</th>
+                    <th>Categoría</th>
+                    <th>Activo</th>
+                    <th>Acciones</th>
+                </tr>
+            </thead>
+            <tbody id="tabla-frases-h">
+                <tr><td colspan="7">Cargando registros...</td></tr>
+            </tbody>
+        </table>
+
+        <h3>Asociar frase H</h3>
+
+        <form id="form-frase-h">
+            <label for="id-sustancia-h">ID de sustancia:</label>
+            <input type="number" id="id-sustancia-h" min="1" required>
+
+            <label for="id-frase-h">ID de frase H:</label>
+            <input type="number" id="id-frase-h" min="1" required>
+
+            <label for="usuario-h">ID de usuario:</label>
+            <input type="number" id="usuario-h" min="1" required>
+
+            <button type="submit">Asociar frase H</button>
+        </form>
+    </section>
+
+    <hr>
+
+    <section>
+        <h2>Frases P asociadas</h2>
+
+        <table>
+            <thead>
+                <tr>
+                    <th>ID Sustancia</th>
+                    <th>ID Frase P</th>
+                    <th>Código</th>
+                    <th>Descripción</th>
+                    <th>Categoría</th>
+                    <th>Activo</th>
+                    <th>Acciones</th>
+                </tr>
+            </thead>
+            <tbody id="tabla-frases-p">
+                <tr><td colspan="7">Cargando registros...</td></tr>
+            </tbody>
+        </table>
+
+        <h3>Asociar frase P</h3>
+
+        <form id="form-frase-p">
+            <label for="id-sustancia-p">ID de sustancia:</label>
+            <input type="number" id="id-sustancia-p" min="1" required>
+
+            <label for="id-frase-p">ID de frase P:</label>
+            <input type="number" id="id-frase-p" min="1" required>
+
+            <label for="usuario-p">ID de usuario:</label>
+            <input type="number" id="usuario-p" min="1" required>
+
+            <button type="submit">Asociar frase P</button>
+        </form>
+    </section>
+
+</div>
+</body>
+</html>

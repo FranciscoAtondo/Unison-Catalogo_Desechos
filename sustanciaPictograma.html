@@ -1,0 +1,89 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Relación Sustancia - Pictograma</title>
+    <link rel="stylesheet" href="style.css">
+    <script src="sustanciaPictograma.js" defer></script>
+</head>
+<body>
+    <div class="container">
+        <h1>Relación Sustancia - Pictograma</h1>
+
+        <div id="mensaje"></div>
+
+        <section>
+            <h2>Consultar relaciones</h2>
+
+            <form id="form-consulta">
+                <label for="filtro-sustancia">Sustancia:</label>
+                <select id="filtro-sustancia">
+                    <option value="">Todas las sustancias</option>
+                </select>
+
+                <label for="filtro-pictograma">Pictograma:</label>
+                <select id="filtro-pictograma">
+                    <option value="">Todos los pictogramas</option>
+                </select>
+
+                <button type="submit">Consultar</button>
+                <button type="button" id="btn-limpiar">Limpiar filtros</button>
+            </form>
+        </section>
+
+        <section>
+            <h2>Relaciones registradas</h2>
+
+            <div class="tabla-contenedor">
+                <table id="tabla-relaciones">
+                    <thead>
+                        <tr>
+                            <th>ID Sustancia</th>
+                            <th>Sustancia</th>
+                            <th>ID Pictograma</th>
+                            <th>Código</th>
+                            <th>Pictograma</th>
+                            <th>Descripción</th>
+                            <th>Estado</th>
+                            <th>Acciones</th>
+                        </tr>
+                    </thead>
+                    <tbody id="cuerpo-tabla">
+                        <tr>
+                            <td colspan="8">Cargando relaciones...</td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+        </section>
+
+        <section>
+            <h2>Asociar pictograma a sustancia</h2>
+
+            <form id="form-relacion">
+                <label for="id-sustancia">Sustancia:</label>
+                <select id="id-sustancia" required>
+                    <option value="">Selecciona una sustancia</option>
+                </select>
+
+                <label for="id-pictograma">Pictograma:</label>
+                <select id="id-pictograma" required>
+                    <option value="">Selecciona un pictograma</option>
+                </select>
+
+                <label for="id-usuario">ID de usuario:</label>
+                <input
+                    type="number"
+                    id="id-usuario"
+                    min="1"
+                    value="1"
+                    required
+                >
+
+                <button type="submit">Guardar relación</button>
+            </form>
+        </section>
+    </div>
+</body>
+</html>

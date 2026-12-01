@@ -1,0 +1,91 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Catálogo de Pictogramas</title>
+    <link rel="stylesheet" href="style.css">
+    <script src="pictograma.js" defer></script>
+</head>
+<body>
+    <div class="container">
+        <h1>Catálogo de Pictogramas GHS</h1>
+
+        <div id="mensaje"></div>
+
+        <section>
+            <h2>Consultar pictogramas</h2>
+
+            <form id="form-consulta">
+                <label for="buscar-id">ID del pictograma:</label>
+                <input type="number" id="buscar-id" min="1">
+
+                <label>
+                    <input type="checkbox" id="solo-activos">
+                    Mostrar solamente activos
+                </label>
+
+                <button type="submit">Buscar</button>
+                <button type="button" id="limpiar-filtros">Limpiar filtros</button>
+            </form>
+
+            <table>
+                <thead>
+                    <tr>
+                        <th>ID</th>
+                        <th>Código</th>
+                        <th>Nombre</th>
+                        <th>Imagen</th>
+                        <th>Descripción</th>
+                        <th>Activo</th>
+                        <th>Acciones</th>
+                    </tr>
+                </thead>
+                <tbody id="tabla-pictogramas">
+                    <tr>
+                        <td colspan="7">Cargando registros...</td>
+                    </tr>
+                </tbody>
+            </table>
+        </section>
+
+        <hr>
+
+        <section>
+            <h2 id="titulo-formulario">Registrar pictograma</h2>
+
+            <form id="form-pictograma">
+                <input type="hidden" id="idPictograma">
+
+                <label for="codigo">Código GHS:</label>
+                <select id="codigo" required>
+                    <option value="">Selecciona un código</option>
+                    <option value="GHS01">GHS01</option>
+                    <option value="GHS02">GHS02</option>
+                    <option value="GHS03">GHS03</option>
+                    <option value="GHS04">GHS04</option>
+                    <option value="GHS05">GHS05</option>
+                    <option value="GHS06">GHS06</option>
+                    <option value="GHS07">GHS07</option>
+                    <option value="GHS08">GHS08</option>
+                    <option value="GHS09">GHS09</option>
+                </select>
+
+                <label for="nombre">Nombre:</label>
+                <input type="text" id="nombre" required>
+
+                <label for="imagen">Imagen del pictograma:</label>
+                <input type="file" id="imagen" accept="image/*">
+
+                <div id="vista-previa"></div>
+
+                <label for="descripcion">Descripción:</label>
+                <textarea id="descripcion" rows="3"></textarea>
+
+                <button type="submit">Guardar pictograma</button>
+                <button type="button" id="cancelar-edicion">Cancelar</button>
+            </form>
+        </section>
+    </div>
+</body>
+</html>

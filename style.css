@@ -53,3 +53,12 @@ pre {
     white-space: pre-wrap;
     overflow-x: auto;
 }
+
+table, th, td {
+    border: 1px solid;
+}
+
+th, td {
+    padding: 1px;
+    align-items: center;
+}

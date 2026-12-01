@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Catálogo de Niveles</title>
+    <link rel="stylesheet" href="style.css">
+    <script src="nivel.js" defer></script>
+</head>
+<body>
+    <div class="container">
+        <h1>Catálogo de Niveles</h1>
+
+        <div id="mensaje"></div>
+
+        <section>
+            <h2>Consultar niveles</h2>
+
+            <form id="form-consulta">
+                <label for="buscar-id">ID del nivel:</label>
+                <input type="number" id="buscar-id" min="1">
+
+                <label for="buscar-ubicacion">ID de ubicación:</label>
+                <input type="number" id="buscar-ubicacion" min="1">
+
+                <label>
+                    <input type="checkbox" id="solo-activos">
+                    Mostrar solamente niveles activos
+                </label>
+
+                <button type="submit">Consultar</button>
+                <button type="button" id="btn-limpiar-consulta">Limpiar filtros</button>
+            </form>
+        </section>
+
+        <section>
+            <h2>Registros existentes</h2>
+
+            <table>
+                <thead>
+                    <tr>
+                        <!-- <th>ID</th> -->
+                        <th>ID Ubicación</th>
+                        <th>Número de nivel</th>
+                        <th>Descripción</th>
+                        <th>Activo</th>
+                        <th>Acciones</th>
+                    </tr>
+                </thead>
+                <tbody id="tabla-niveles">
+                    <tr>
+                        <td colspan="6">Cargando registros...</td>
+                    </tr>
+                </tbody>
+            </table>
+        </section>
+
+        <section>
+            <h2 id="titulo-formulario">Registrar nivel</h2>
+
+            <form id="form-nivel">
+                <input type="hidden" id="idNivel">
+
+                <label for="idUbicacion">ID de ubicación:</label>
+                <input type="number" id="idUbicacion" min="1" required>
+
+                <label for="numeroNivel">Número de nivel:</label>
+                <input type="number" id="numeroNivel" min="1" step="1" required>
+
+                <label for="descNivel">Descripción:</label>
+                <input type="text" id="descNivel" maxlength="250">
+
+                <button type="submit">Guardar nivel</button>
+                <button type="button" id="btn-cancelar">Cancelar</button>
+            </form>
+        </section>
+    </div>
+</body>
+</html>

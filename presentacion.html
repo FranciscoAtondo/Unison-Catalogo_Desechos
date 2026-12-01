@@ -1,0 +1,116 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Catálogo de Presentaciones</title>
+    <link rel="stylesheet" href="style.css">
+    <script src="presentacion.js" defer></script>
+</head>
+<body>
+    <div class="container">
+
+        <h1>Catálogo de Presentaciones</h1>
+
+        <!-- Mensajes del sistema -->
+        <div id="mensaje"></div>
+
+        <!-- Consulta de presentaciones -->
+        <section>
+            <h2>Consultar presentaciones</h2>
+
+            <form id="form-consulta">
+                <label for="buscar-id">ID de la presentación:</label>
+                <input
+                    type="number"
+                    id="buscar-id"
+                    min="1"
+                    placeholder="Dejar vacío para consultar todas"
+                >
+
+                <label>
+                    <input type="checkbox" id="solo-activos">
+                    Mostrar solamente presentaciones activas
+                </label>
+
+                <button type="submit">Consultar</button>
+
+                <button type="button" id="btn-limpiar-consulta">
+                    Limpiar búsqueda
+                </button>
+            </form>
+        </section>
+
+        <!-- Tabla de resultados -->
+        <section>
+            <h2>Presentaciones registradas</h2>
+
+            <table>
+                <thead>
+                    <tr>
+                        <th>ID</th>
+                        <th>Nombre</th>
+                        <th>Cantidad</th>
+                        <th>Unidad de medida</th>
+                        <th>Abreviatura</th>
+                        <th>Activo</th>
+                        <th>Acciones</th>
+                    </tr>
+                </thead>
+
+                <tbody id="tabla-presentaciones">
+                    <tr>
+                        <td colspan="7">Cargando registros...</td>
+                    </tr>
+                </tbody>
+            </table>
+        </section>
+
+        <!-- Formulario de registro y modificación -->
+        <section>
+            <h2 id="titulo-formulario">Registrar presentación</h2>
+
+            <form id="form-presentacion">
+                <input type="hidden" id="idPresentacion">
+
+                <label for="nombre">Nombre de la presentación:</label>
+                <input
+                    type="text"
+                    id="nombre"
+                    maxlength="150"
+                    placeholder="Ej. Frasco 1 L"
+                    required
+                >
+
+                <label for="cantidad">Cantidad:</label>
+                <input
+                    type="number"
+                    id="cantidad"
+                    min="0.000001"
+                    step="any"
+                    placeholder="Ej. 1"
+                    required
+                >
+
+                <label for="idUnidadMedida">ID de unidad de medida:</label>
+                <input
+                    type="number"
+                    id="idUnidadMedida"
+                    min="1"
+                    placeholder="Ej. 1"
+                    required
+                >
+
+                <button type="submit" id="btn-guardar">
+                    Guardar presentación
+                </button>
+
+                <button type="button" id="btn-cancelar">
+                    Limpiar formulario
+                </button>
+            </form>
+        </section>
+
+    </div>
+</body>
+</html>

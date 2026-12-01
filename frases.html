@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Catálogo de Frases H y P</title>
+    <link rel="stylesheet" href="style.css">
+    <script src="frases.js" defer></script>
+</head>
+<body>
+    <div class="container">
+        <h1>Catálogo de Frases H y P</h1>
+
+        <div id="mensaje"></div>
+
+        <section>
+            <h2>Frases H - Indicaciones de peligro</h2>
+
+            <form id="form-consulta-h">
+                <label for="buscar-id-h">ID de la frase:</label>
+                <input type="number" id="buscar-id-h" min="1">
+
+                <button type="submit">Consultar</button>
+                <button type="button" id="limpiar-h">Limpiar filtro</button>
+            </form>
+
+            <table>
+                <thead>
+                    <tr>
+                        <th>ID</th>
+                        <th>Código</th>
+                        <th>Descripción</th>
+                        <th>Categoría</th>
+                        <th>Activo</th>
+                    </tr>
+                </thead>
+                <tbody id="tabla-frases-h">
+                    <tr>
+                        <td colspan="5">Cargando registros...</td>
+                    </tr>
+                </tbody>
+            </table>
+        </section>
+
+        <section>
+            <h2>Frases P - Consejos de Prudencia</h2>
+
+            <form id="form-consulta-p">
+                <label for="buscar-id-p">ID de la frase:</label>
+                <input type="number" id="buscar-id-p" min="1">
+
+                <button type="submit">Consultar</button>
+                <button type="button" id="limpiar-p">Limpiar filtro</button>
+            </form>
+
+            <table>
+                <thead>
+                    <tr>
+                        <th>ID</th>
+                        <th>Código</th>
+                        <th>Descripción</th>
+                        <th>Categoría</th>
+                        <th>Activo</th>
+                    </tr>
+                </thead>
+                <tbody id="tabla-frases-p">
+                    <tr>
+                        <td colspan="5">Cargando registros...</td>
+                    </tr>
+                </tbody>
+            </table>
+        </section>
+    </div>
+</body>
+</html>
