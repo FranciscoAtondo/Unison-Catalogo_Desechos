@@ -1,3 +1,6 @@
+// ==========================================
+// CONFIGURACIÓN DE LA API
+// ==========================================
 const API_BASE = "https://ssi-test.unison.mx/Administrativo/SSPAmbiental/api";
 
 const API_FRASES_H = `${API_BASE}/SustanciaFrasesH/Obtener`;

@@ -20,7 +20,7 @@ const campoMotivo = document.getElementById("motivoMovimiento");
 const tituloFormulario = document.getElementById("titulo-formulario");
 
 // ============================================
-// MENSAJES
+// MOSTRAR MENSAJES
 // ============================================
 
 function mostrarMensaje(texto, tipo) {

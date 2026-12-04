@@ -1,0 +1,95 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Tipos de Movimiento - Catálogo de Residuos</title>
+    <link rel="stylesheet" href="style.css">
+    <script src="inventarioMovimientoTipo.js" defer></script>
+</head>
+
+<body>
+
+    <div class="container">
+
+        <h1>Catálogo de Tipos de Movimiento</h1>
+
+        <div id="mensaje"></div>
+
+        <section>
+            <h2>Registrar Tipo de Movimiento</h2>
+
+            <form id="formulario">
+
+                <input type="hidden" id="idInventarioMovimientoTipo">
+
+                <label for="movimientoTipo">
+                    Nombre del movimiento:
+                </label>
+
+                <input
+                    type="text"
+                    id="movimientoTipo"
+                    required
+                    maxlength="100"
+                    placeholder="Ej. Entrada"
+                >
+
+                <label for="operacion">
+                    Operación:
+                </label>
+
+                <select id="operacion" required>
+                    <option value="">Selecciona una operación</option>
+                    <option value="+">+ (Entrada)</option>
+                    <option value="-">- (Salida)</option>
+                    <option value="A">A (Ajuste)</option>
+                    <option value="T">T (Transferencia)</option>
+                </select>
+
+                <button type="submit" id="botonGuardar">
+                    Guardar Tipo de Movimiento
+                </button>
+
+                <button type="button" id="botonCancelar">
+                    Cancelar
+                </button>
+
+            </form>
+        </section>
+
+        <hr>
+
+        <section>
+            <h2>Tipos de Movimiento Registrados</h2>
+
+            <button type="button" id="botonConsultar">
+                Consultar Tipos de Movimiento
+            </button>
+
+            <div class="tabla-responsive">
+                <table>
+                    <thead>
+                        <tr>
+                            <th>ID</th>
+                            <th>Movimiento</th>
+                            <th>Operación</th>
+                            <th>Estado</th>
+                            <th>Acciones</th>
+                        </tr>
+                    </thead>
+
+                    <tbody id="tablaMovimientos">
+                        <tr>
+                            <td colspan="5">Cargando registros...</td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+        </section>
+
+    </div>
+
+</body>
+</html>

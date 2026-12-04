@@ -2,12 +2,12 @@
 // CONFIGURACIÓN DE LA API
 // ==========================================
 
-const API_BASE =
-    "https://ssi-test.unison.mx/Administrativo/SSPAmbiental/api";
+const API_URL = "https://ssi-test.unison.mx/Administrativo/SSPAmbiental/api";
 
-const API_RELACIONES = `${API_BASE}/SustanciaPictograma/Obtener`;
-const API_SUSTANCIAS = `${API_BASE}/Sustancia?soloActivas=true`;
-const API_PICTOGRAMAS = `${API_BASE}/Pictograma?soloActivos=true`;
+const API_RELACIONES = `${API_URL}/SustanciaPictograma/Obtener`;
+const API_SUSTANCIAS = `${API_URL}/Sustancia?soloActivas=true`;
+const API_PICTOGRAMAS = `${API_URL}/Pictograma?soloActivos=true`;
+const API_IMAGEN = `${API_URL}/Pictograma`;
 
 
 // ==========================================
@@ -27,6 +27,8 @@ const campoSustancia = document.getElementById("id-sustancia");
 const campoPictograma = document.getElementById("id-pictograma");
 const campoUsuario = document.getElementById("id-usuario");
 
+let catalogoSustancias = [];
+let catalogoPictogramas = [];
 
 // ==========================================
 // EVENTOS
@@ -174,11 +176,18 @@ async function cargarCatalogos() {
             solicitarAPI(API_PICTOGRAMAS)
         ]);
 
+        console.log("Sustancias recibidas:", sustancias);
+        console.log("Pictogramas recibidos:", pictogramas);
+
+        catalogoSustancias = sustancias;
+        catalogoPictogramas = pictogramas;
+
         cargarOpcionesSustancias(sustancias);
         cargarOpcionesPictogramas(pictogramas);
 
     } catch (error) {
-        console.error(error);
+        console.error("Error al cargar catálogos:", error);
+
         mostrarMensaje(
             `No fue posible cargar los catálogos: ${error.message}`,
             "error"
@@ -186,22 +195,29 @@ async function cargarCatalogos() {
     }
 }
 
+// ==========================================
+// CARGAR OPCIONES DE SUSTANCIAS
+// ==========================================
 
 function cargarOpcionesSustancias(sustancias) {
+
     const selectores = [
         filtroSustancia,
         campoSustancia
     ];
 
     selectores.forEach(selector => {
+
         selector.innerHTML = selector === filtroSustancia
             ? '<option value="">Todas las sustancias</option>'
             : '<option value="">Selecciona una sustancia</option>';
 
         sustancias.forEach(sustancia => {
+
             const opcion = document.createElement("option");
 
             opcion.value = sustancia.idSustancia;
+
             opcion.textContent =
                 `${sustancia.nombre} (ID: ${sustancia.idSustancia})`;
 
@@ -209,7 +225,6 @@ function cargarOpcionesSustancias(sustancias) {
         });
     });
 }
-
 
 function cargarOpcionesPictogramas(pictogramas) {
     const selectores = [
@@ -234,6 +249,36 @@ function cargarOpcionesPictogramas(pictogramas) {
     });
 }
 
+// ==========================================
+// CARGAR OPCIONES DE PICTOGRAMAS
+// ==========================================
+
+function cargarOpcionesPictogramas(pictogramas) {
+
+    const selectores = [
+        filtroPictograma,
+        campoPictograma
+    ];
+
+    selectores.forEach(selector => {
+
+        selector.innerHTML = selector === filtroPictograma
+            ? '<option value="">Todos los pictogramas</option>'
+            : '<option value="">Selecciona un pictograma</option>';
+
+        pictogramas.forEach(pictograma => {
+
+            const opcion = document.createElement("option");
+
+            opcion.value = pictograma.idPictograma;
+
+            opcion.textContent =
+                `${pictograma.codigo} - ${pictograma.nombre} (ID: ${pictograma.idPictograma})`;
+
+            selector.appendChild(opcion);
+        });
+    });
+}
 
 // ==========================================
 // CONSULTAR RELACIONES
@@ -294,6 +339,10 @@ async function consultarRelaciones(evento) {
 // MOSTRAR RELACIONES EN LA TABLA
 // ==========================================
 
+// ==========================================
+// MOSTRAR RELACIONES EN LA TABLA
+// ==========================================
+
 function mostrarRelaciones(relaciones) {
     cuerpoTabla.innerHTML = "";
 
@@ -308,7 +357,26 @@ function mostrarRelaciones(relaciones) {
     }
 
     relaciones.forEach(relacion => {
-        const fila = document.createElement("tr");
+
+        // Buscar la sustancia correspondiente
+        const sustancia = catalogoSustancias.find(
+            s => Number(s.idSustancia) === Number(relacion.idSustancia)
+        );
+
+        // Buscar el pictograma correspondiente
+        const pictograma = catalogoPictogramas.find(
+            p => Number(p.idPictograma) === Number(relacion.idPictograma)
+        );
+
+        // Obtener datos del pictograma
+        const codigo = pictograma?.codigo ?? "Sin código";
+        const nombre = pictograma?.nombre ?? "Sin nombre";
+        const descripcion = pictograma?.descripcion ?? "Sin descripción";
+
+        // Construir URL de imagen
+        const urlImagen = pictograma
+            ? `${API_IMAGEN}/${Number(pictograma.idPictograma)}/imagen`
+            : null;
 
         const estado = relacion.activo
             ? "Activo"
@@ -327,21 +395,51 @@ function mostrarRelaciones(relaciones) {
             `
             : "Sin acciones";
 
+        const fila = document.createElement("tr");
+
         fila.innerHTML = `
             <td>${escaparHTML(relacion.idSustancia)}</td>
-            <td>${escaparHTML(relacion.sustancia ?? "Sin nombre")}</td>
+
+            <td>${escaparHTML(
+                sustancia?.nombre ?? "Sin nombre"
+            )}</td>
+
             <td>${escaparHTML(relacion.idPictograma)}</td>
-            <td>${escaparHTML(relacion.codigo)}</td>
-            <td>${escaparHTML(relacion.nombre)}</td>
-            <td>${escaparHTML(relacion.descripcion ?? "Sin descripción")}</td>
+
+            <td>${escaparHTML(codigo)}</td>
+
+            <td>
+                ${
+                    urlImagen
+                        ? `
+                            <img
+                                src="${urlImagen}"
+                                alt="${escaparHTML(nombre)}"
+                                title="${escaparHTML(nombre)}"
+                                style="
+                                    width: 80px;
+                                    height: 80px;
+                                    object-fit: contain;
+                                "
+                                onerror="this.outerHTML='Sin imagen'"
+                            >
+                            <br>
+                            ${escaparHTML(nombre)}
+                        `
+                        : "Sin pictograma"
+                }
+            </td>
+
+            <td>${escaparHTML(descripcion)}</td>
+
             <td>${estado}</td>
+
             <td>${botonEliminar}</td>
         `;
 
         cuerpoTabla.appendChild(fila);
     });
 }
-
 
 // ==========================================
 // ASOCIAR PICTOGRAMA A SUSTANCIA
@@ -370,16 +468,18 @@ async function guardarRelacion(evento) {
     }
 
     try {
-        const respuesta = await solicitarAPI(
-            `${API_BASE}/SustanciaPictograma`,
-            {
-                method: "POST",
-                headers: {
-                    "Content-Type": "application/json"
-                },
-                body: JSON.stringify(datos)
-            }
-        );
+        const url = `${API_URL}/SustanciaPictograma`;
+
+        console.log("URL POST:", url);
+        console.log("Datos enviados:", datos);
+
+        const respuesta = await solicitarAPI(url, {
+            method: "POST",
+            headers: {
+                "Content-Type": "application/json"
+            },
+            body: JSON.stringify(datos)
+        });
 
         mostrarMensaje(
             respuesta.mensaje || "Relación guardada correctamente.",
@@ -418,7 +518,7 @@ async function eliminarRelacion(idSustancia, idPictograma) {
         });
 
         const respuesta = await solicitarAPI(
-            `${API_BASE}/SustanciaPictograma?${parametros.toString()}`,
+            `${API_URL}/SustanciaPictograma?${parametros.toString()}`,
             {
                 method: "DELETE"
             }

@@ -1,0 +1,148 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Inventario</title>
+    <link rel="stylesheet" href="style.css">
+    <script src="inventario.js" defer></script>
+</head>
+<body>
+    <div class="container">
+        <h1>Catálogo de Inventario</h1>
+
+        <div id="mensaje" class="mensaje-info" role="alert" aria-live="polite"></div>
+
+        <section>
+            <h2>Consultar inventario</h2>
+
+            <form id="formularioFiltros">
+                <label for="filtroId">ID de inventario:</label>
+                <input type="number" id="filtroId" min="1">
+
+                <label for="filtroSustancia">Sustancia:</label>
+                <select id="filtroSustancia">
+                    <option value="">Todas las sustancias</option>
+                </select>
+
+                <label for="filtroUbicacion">Ubicación:</label>
+                <select id="filtroUbicacion">
+                    <option value="">Todas las ubicaciones</option>
+                </select>
+
+                <label for="filtroNivel">Nivel:</label>
+                <select id="filtroNivel">
+                    <option value="">Todos los niveles</option>
+                </select>
+
+                <label for="filtroEstante">Estante:</label>
+                <select id="filtroEstante">
+                    <option value="">Todos los estantes</option>
+                </select>
+
+                <label for="filtroEstatus">Estatus:</label>
+                <select id="filtroEstatus">
+                    <option value="">Todos los estatus</option>
+                </select>
+
+                <button type="submit">Buscar</button>
+                <button type="button" id="btnLimpiarFiltros">Limpiar filtros</button>
+            </form>
+        </section>
+
+        <hr>
+
+        <section>
+            <h2>Registros de inventario</h2>
+
+            <div style="overflow-x: auto;">
+                <table>
+                    <thead>
+                        <tr>
+                            <th>ID</th>
+                            <th>Sustancia</th>
+                            <th>Marca</th>
+                            <th>Presentación</th>
+                            <th>Unidades</th>
+                            <th>Ubicación</th>
+                            <th>Nivel</th>
+                            <th>Estante</th>
+                            <th>Lote</th>
+                            <th>Caducidad</th>
+                            <th>Estatus</th>
+                            <th>Acciones</th>
+                        </tr>
+                    </thead>
+                    <tbody id="tablaInventario">
+                        <tr>
+                            <td colspan="12">Cargando registros...</td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+        </section>
+
+        <hr>
+
+        <section>
+            <h2 id="tituloFormulario">Registrar inventario</h2>
+
+            <form id="formularioInventario">
+                <input type="hidden" id="idInventario">
+
+                <label for="idSustancia">Sustancia:</label>
+                <select id="idSustancia" required>
+                    <option value="">Selecciona una sustancia</option>
+                </select>
+
+                <label for="idMarca">Marca:</label>
+                <select id="idMarca" required>
+                    <option value="">Selecciona una marca</option>
+                </select>
+
+                <label for="idPresentacion">Presentación:</label>
+                <select id="idPresentacion" required>
+                    <option value="">Selecciona una presentación</option>
+                </select>
+
+                <label for="idEstante">Estante:</label>
+                <select id="idEstante" required>
+                    <option value="">Selecciona un estante</option>
+                </select>
+
+                <label for="lote">Lote:</label>
+                <input type="text" id="lote" maxlength="100">
+
+                <label for="numeroSerie">Número de serie:</label>
+                <input type="text" id="numeroSerie" maxlength="100">
+
+                <label for="unidades">Unidades:</label>
+                <input type="number" id="unidades" min="0" step="1" required>
+                <small id="ayudaUnidades">
+                    Cantidad inicial del inventario.
+                </small>
+
+                <label for="fechaAdquisicion">Fecha de adquisición:</label>
+                <input type="date" id="fechaAdquisicion">
+
+                <label for="fechaCaducidad">Fecha de caducidad:</label>
+                <input type="date" id="fechaCaducidad">
+
+                <label for="fechaApertura">Fecha de apertura:</label>
+                <input type="date" id="fechaApertura">
+
+                <label for="idEstatus">Estatus:</label>
+                <select id="idEstatus" required>
+                    <option value="">Selecciona un estatus</option>
+                </select>
+
+                <label for="observaciones">Observaciones:</label>
+                <textarea id="observaciones" rows="4"></textarea>
+
+                <button type="submit" id="btnGuardar">Registrar inventario</button>
+                <button type="button" id="btnCancelar" hidden>Cancelar edición</button>
+            </form>
+        </section>
+    </div>
+</body>
+</html>

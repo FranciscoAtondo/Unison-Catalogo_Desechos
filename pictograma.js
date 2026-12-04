@@ -1,5 +1,11 @@
+// ==========================================
+// CONFIGURACIÓN DE LA API
+// ==========================================
 const API_URL = "https://ssi-test.unison.mx/Administrativo/SSPAmbiental/api/Pictograma";
-const API_IMAGEN = "https://ssi-test.unison.mx/Administrativo/SSPAmbiental/api/Pictograma";
+
+// ==========================================
+// ELEMENTOS HTML
+// ==========================================
 
 const mensaje = document.getElementById("mensaje");
 const tabla = document.getElementById("tabla-pictogramas");
@@ -162,7 +168,7 @@ function mostrarPictogramas(pictogramas) {
         const fila = document.createElement("tr");
 
         const id = Number(pictograma.idPictograma);
-        const urlImagen = `${API_IMAGEN}/${id}/imagen`;
+        const urlImagen = `${API_URL}/${id}/imagen`;
 
         fila.innerHTML = `
             <td>${escaparHTML(id)}</td>
@@ -218,7 +224,7 @@ async function editarPictograma(id) {
     vistaPrevia.innerHTML = `
         <p>Imagen actual:</p>
         <img
-            src="${API_IMAGEN}/${id}/imagen"
+            src="${API_URL}/${id}/imagen"
             alt="Imagen actual"
             style="width:100px; height:100px; object-fit:contain;"
             onerror="this.outerHTML='No fue posible cargar la imagen.'">
